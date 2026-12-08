@@ -1,0 +1,6 @@
+nltk
+streamlit
+scikit-learn
+pandas
+numpy
+xgboost
