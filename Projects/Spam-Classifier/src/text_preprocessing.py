@@ -1,11 +1,17 @@
 import re
 import string
+import nltk
 from nltk.corpus import stopwords
 from nltk.stem.porter import PorterStemmer
 
 ps = PorterStemmer()
 
-stop_words = set(stopwords.words('english'))
+try:
+  stop_words = set(stopwords.words('english'))
+except LookupError:
+  if not nltk.download('stopwords', quiet=True):
+    raise RuntimeError("Unable to download the NLTK stopwords corpus.")
+  stop_words = set(stopwords.words('english'))
 punct_set = set(string.punctuation)
 stem_cache = {}
 
